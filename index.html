@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MASTER UNLOCK | Plataforma Profissional</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Montserrat',sans-serif;
+        }
+
+        html,body{
+            width:100%;
+            overflow-x:hidden;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:#050816;
+            color:#fff;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header{
+            width:100%;
+            padding:15px 6%;
+            position:fixed;
+            top:0;
+            left:0;
+            z-index:999;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            backdrop-filter:blur(15px);
+            background:rgba(0,0,0,.6);
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        .logo{
+            font-size:1.5rem;
+            font-weight:900;
+            color:#00b7ff;
+        }
+
+        nav{
+            display:flex;
+            gap:25px;
+        }
+
+        nav a{
+            color:#fff;
+            text-decoration:none;
+            font-weight:600;
+            transition:.3s;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover{
+            color:#00b7ff;
+        }
+
+        /* HERO */
+        .hero{
+            width:100%;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:50px;
+            padding:140px 6% 80px;
+            background:
+            radial-gradient(circle at top right, rgba(0,183,255,.2), transparent 40%),
+            radial-gradient(circle at bottom left, rgba(0,183,255,.1), transparent 40%),
+            #050816;
+        }
+
+        .hero-text{
+            max-width:650px;
+        }
+
+        .hero-text span{
+            color:#00b7ff;
+            font-weight:700;
+            letter-spacing:2px;
+            font-size: 0.9rem;
+        }
+
+        .hero-text h1{
+            font-size:4rem;
+            line-height:1.1;
+            margin:20px 0;
+            font-weight:900;
+        }
+
+        .hero-text p{
+            color:#cfcfcf;
+            font-size:1.1rem;
+            margin-bottom:35px;
+        }
+
+        /* BOTÕES */
+        .buttons{
+            display:flex;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:16px 30px;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:700;
+            transition:.3s;
+            display:inline-block;
+            text-align: center;
+        }
+
+        .btn-primary{
+            background:#00b7ff;
+            color:#000;
+            box-shadow:0 0 20px rgba(0,183,255,.3);
+        }
+
+        .btn-secondary{
+            border:2px solid #00b7ff;
+            color:#00b7ff;
+        }
+
+        /* CARD */
+        .hero-card{
+            width:100%;
+            max-width:400px;
+            background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:25px;
+            padding:30px;
+            backdrop-filter:blur(15px);
+        }
+
+        .hero-card h3{
+            font-size:1.5rem;
+            margin-bottom:20px;
+        }
+
+        .hero-card ul{
+            list-style:none;
+        }
+
+        .hero-card li{
+            margin-bottom:12px;
+            padding:12px;
+            border-radius:10px;
+            background:rgba(255,255,255,.04);
+            border-left:4px solid #00b7ff;
+            font-size: 0.95rem;
+        }
+
+        /* SEÇÕES GERAIS */
+        section{
+            padding:80px 6%;
+        }
+
+        .title{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .title h2{
+            font-size:2.8rem;
+            margin-bottom:15px;
+        }
+
+        /* GRID SYSTEM */
+        .about, .services, .tools {
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap:25px;
+        }
+
+        .about-box, .service-box, .tool-card {
+            background:rgba(255,255,255,.04);
+            border:1px solid rgba(255,255,255,.08);
+            padding:30px;
+            border-radius:20px;
+            transition: .3s;
+        }
+
+        .service-box i {
+            font-size: 2rem;
+            color: #00b7ff;
+            margin-bottom: 15px;
+        }
+
+        /* SOCIAL */
+        .social-links{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .social-links a{
+            width:60px;
+            height:60px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(255,255,255,.05);
+            color:#00b7ff;
+            font-size:1.5rem;
+            transition:.3s;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        footer{
+            padding:30px;
+            text-align:center;
+            border-top:1px solid rgba(255,255,255,.08);
+            color:#777;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVIDADE PARA CELULAR --- */
+        @media(max-width:768px){
+            header {
+                padding: 15px 20px;
+            }
+            
+            nav {
+                display: none; /* Esconde menu no mobile para não amontoar */
+            }
+
+            .hero {
+                flex-direction: column;
+                padding: 120px 20px 60px;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem; /* Tamanho ajustado para não quebrar */
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .hero-card {
+                max-width: 100%;
+            }
+
+            .title h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .about, .services, .tools {
+                grid-template-columns: 1fr; /* Coluna única no celular */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MASTER UNLOCK</div>
+    <nav>
+        <a href="#sobre">Quem Somos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#tools">Ferramentas</a>
+        <a href="#social">Redes</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <span>PLATAFORMA PROFISSIONAL</span>
+        <h1>Desbloqueios Remotos e Ferramentas</h1>
+        <p>A Master Unlock oferece suporte técnico especializado e as principais ferramentas para técnicos profissionais há mais de 4 anos.</p>
+        <div class="buttons">
+            <a href="https://wa.me/5562981208287?text=Olá%20vim%20pelo%20site%20da%20Master%20Unlock" target="_blank" class="btn btn-primary">WHATSAPP</a>
+            <a href="#servicos" class="btn btn-secondary">VER SERVIÇOS</a>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <h3>🔥 Mais Procurados</h3>
+        <ul>
+            <li>✔ FRP Google</li>
+            <li>✔ Conta Mi Xiaomi</li>
+            <li>✔ Unlock Tool / TFM Tool</li>
+            <li>✔ Suporte Remoto</li>
+        </ul>
+    </div>
+</section>
+
+<section id="sobre">
+    <div class="title">
+        <h2>Quem Somos</h2>
+        <p>Especialistas em soluções rápidas para assistências técnicas.</p>
+    </div>
+    <div class="about">
+        <div class="about-box">
+            <h3>Experiência</h3>
+            <p>Soluções profissionais para técnicos de todo o Brasil com foco em velocidade.</p>
+        </div>
+        <div class="about-box">
+            <h3>Especialidade</h3>
+            <p>Remoção de FRP, Conta Mi e aluguel de ferramentas premium.</p>
+        </div>
+    </div>
+</section>
+
+<section id="servicos">
+    <div class="title"><h2>Serviços</h2></div>
+    <div class="services">
+        <div class="service-box">
+            <i class="fa-solid fa-unlock"></i>
+            <h3>FRP Google</h3>
+            <p>Remoção de bloqueio em diversos modelos Android.</p>
+        </div>
+        <div class="service-box">
+            <i class="fa-solid fa-laptop"></i>
+            <h3>Remoto</h3>
+            <p>Atendimento rápido via TeamViewer ou AnyDesk.</p>
+        </div>
+    </div>
+</section>
+
+<section class="social" id="social">
+    <div class="title"><h2>Nossas Redes</h2></div>
+    <div class="social-links">
+        <a href="https://www.youtube.com/@masterunlock00" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://www.instagram.com/master_unlockdbs/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/5562981208287" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+</section>
+
+<section class="contact" id="contato" style="text-align:center;">
+    <h2>Contato</h2>
+    <p>Precisa de suporte agora?</p>
+    <a href="https://wa.me/5562981208287" class="btn btn-primary">FALAR COM TÉCNICO</a>
+</section>
+
+<footer>
+    © 2026 MASTER UNLOCK - Senador Canedo, GO
+</footer>
+
+</body>
+</html>
